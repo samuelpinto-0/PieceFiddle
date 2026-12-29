@@ -10,7 +10,7 @@ The game starts with a board and several pieces with their respective hole, for 
 - React + Vite
 
 ## Roadmap
-- [ ] Playable prototype
+- [x] Playable prototype
 - [ ] Multiple pieces and total score
 - [ ] Backend with daily puzzle and score validation on server
 - [ ] User accounts, statistics and ranking

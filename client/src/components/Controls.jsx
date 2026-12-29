@@ -1,0 +1,31 @@
+const Controls = (x,readyx,setReadyx,y,readyy,setReadyy,Move) => {
+    return (
+        <div>
+            <div>
+            <input type='text' inputMode='numeric' value={x} onChange={e => {
+                const value = e.target.value
+                if (/^-?\d*$/.test(value)) {
+                    setDistance({ ...distance, x: value })
+                }
+            }} disabled={readyx}></input> 
+            <button type='button' onClick={()=>setReadyx(true)}>Lock answer</button>
+            </div>
+
+            <div>
+                <input type='text' inputMode='numeric' value={y} onChange={e => {
+                    const value = e.target.value
+                    if (/^-?\d*$/.test(value)) {
+                        setDistance({ ...distance, y: value })
+                    }
+                }} disabled={readyy}></input> 
+                <button type='button' onClick={()=>setReadyy(true)}>Lock answer</button>
+            </div>
+
+            <div>
+                <button type='button' onClick={Move}>move</button>
+            </div>
+        </div>
+    )
+}
+
+export default Controls

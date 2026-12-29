@@ -1,5 +1,5 @@
-const Board = () => {
-    return <div className='board'></div>
+const Board = ({children}) => {
+    return <div className='board'>{children}</div>
 }
 
 export default Board
