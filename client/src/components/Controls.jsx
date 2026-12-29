@@ -1,8 +1,10 @@
-const Controls = (x,readyx,setReadyx,y,readyy,setReadyy,Move) => {
+import Notification from "./Notification"
+
+const Controls = ({distance,readyx,setReadyx,readyy,setReadyy,Move,setDistance,message}) => {
     return (
         <div>
             <div>
-            <input type='text' inputMode='numeric' value={x} onChange={e => {
+            <input type='text' inputMode='numeric' value={distance.x} onChange={e => {
                 const value = e.target.value
                 if (/^-?\d*$/.test(value)) {
                     setDistance({ ...distance, x: value })
@@ -12,7 +14,7 @@ const Controls = (x,readyx,setReadyx,y,readyy,setReadyy,Move) => {
             </div>
 
             <div>
-                <input type='text' inputMode='numeric' value={y} onChange={e => {
+                <input type='text' inputMode='numeric' value={distance.y} onChange={e => {
                     const value = e.target.value
                     if (/^-?\d*$/.test(value)) {
                         setDistance({ ...distance, y: value })
@@ -20,7 +22,9 @@ const Controls = (x,readyx,setReadyx,y,readyy,setReadyy,Move) => {
                 }} disabled={readyy}></input> 
                 <button type='button' onClick={()=>setReadyy(true)}>Lock answer</button>
             </div>
-
+            <div>
+                <Notification message={message}></Notification>
+            </div>
             <div>
                 <button type='button' onClick={Move}>move</button>
             </div>

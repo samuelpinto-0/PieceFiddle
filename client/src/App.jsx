@@ -8,12 +8,31 @@ const App = () => {
     const [distance, setDistance] = useState({x:'',y:''})
     const [readyx,setReadyx] = useState(false)
     const [readyy,setReadyy] = useState(false)
+    const [message,setMessage] = useState(null)
 
     const moveSquare = () => {
         if (readyx && readyy){
             const newx = square.x + Number(distance.x)
             const newy = square.y + Number(distance.y)
             setSquare({x:newx,y:newy})
+        }
+    }
+
+    const handleReadyx = () => {
+        if (distance.x <= 100 && distance.x >= -100) {
+            setReadyx(true)
+        }
+        else {
+            setMessage('Use values in [-100,100]')
+        }
+    }
+
+    const handleReadyy = () => {
+        if (distance.y <= 100 && distance.y >= -100) {
+            setReadyy(true)
+        }
+        else {
+            setMessage('Use values in [-100,100]')
         }
     }
 
@@ -26,31 +45,8 @@ const App = () => {
                 <Piece.Square x={square.x} y={square.y}></Piece.Square>
             </Board>
 
-            <Controls x={distance.x} readyx={readyx} setReadyx={setReadyx} ></Controls>
+            <Controls distance={distance} readyx={readyx} setReadyx={handleReadyx} readyy={readyy} setReadyy={setReadyy} Move={moveSquare} setDistance={setDistance} message={message}></Controls>
 
-            <div>
-                <input type='text' inputMode='numeric' value={distance.x} onChange={e => {
-                    const value = e.target.value
-                    if (/^-?\d*$/.test(value)) {
-                        setDistance({ ...distance, x: value })
-                    }
-                }} disabled={readyx}></input> 
-                <button type='button' onClick={()=>setReadyx(true)}>Lock answer</button>
-            </div>
-
-            <div>
-                <input type='text' inputMode='numeric' value={distance.y} onChange={e => {
-                    const value = e.target.value
-                    if (/^-?\d*$/.test(value)) {
-                        setDistance({ ...distance, y: value })
-                    }
-                }} disabled={readyy}></input> 
-                <button type='button' onClick={()=>setReadyy(true)}>Lock answer</button>
-            </div>
-
-            <div>
-                <button type='button' onClick={moveSquare}>move</button>
-            </div>
         </div>
     )
 }
